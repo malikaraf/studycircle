@@ -1,0 +1,621 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StudyCircle · Shikho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Hanken+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --primary:#6B2FD6;--primary-deep:#4A1C9E;--primary-tint:#EEE7FB;--primary-tint-2:#F7F3FE;
+    --accent:#FF7A3D;--accent-soft:#FFE7D8;--success:#13B07C;--success-soft:#DCF6EC;
+    --ink:#1B1430;--muted:#736E88;--line:#ECE8F4;--bg:#F5F1FC;--surface:#FFFFFF;
+    --shadow:0 18px 40px -22px rgba(54,24,120,.55);
+    --display:'Baloo Da 2','Hanken Grotesk',system-ui,sans-serif;
+    --body:'Hind Siliguri','Hanken Grotesk',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:var(--body);
+    background:radial-gradient(1200px 600px at 20% -10%, #efe6ff 0%, transparent 55%),radial-gradient(900px 500px at 110% 10%, #ffe9dd 0%, transparent 50%),var(--bg);
+    color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;padding:28px 14px;-webkit-font-smoothing:antialiased;}
+  .phone{width:392px;max-width:100%;height:812px;max-height:92vh;background:var(--surface);border-radius:42px;position:relative;overflow:hidden;box-shadow:var(--shadow),0 0 0 10px #15102b,0 0 0 12px #2a2348;display:flex;flex-direction:column;}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:148px;height:26px;background:#15102b;border-radius:0 0 18px 18px;z-index:60}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 6px;font-size:12px;font-weight:700}
+  .topbar{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 12px}
+  .brand{display:flex;align-items:center;gap:9px}
+  .brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--primary),#8B5BEC);display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:800;font-size:17px;box-shadow:0 6px 14px -6px var(--primary)}
+  .brand .name{font-family:var(--display);font-weight:800;font-size:19px;line-height:1}
+  .brand .name small{display:block;font-family:var(--body);font-weight:600;font-size:9.5px;color:var(--primary);letter-spacing:.5px;margin-top:1px}
+  .tools{display:flex;align-items:center;gap:7px}
+  .langtog{display:inline-flex;background:var(--primary-tint);border-radius:20px;padding:2px}
+  .langtog button{border:none;background:transparent;color:var(--primary-deep);font-family:'Hanken Grotesk',var(--body);font-weight:700;font-size:11px;padding:6px 9px;border-radius:18px;cursor:pointer;transition:.15s}
+  .langtog button.on{background:#fff;color:var(--primary);box-shadow:0 2px 6px -2px rgba(0,0,0,.25)}
+  .reset{border:none;background:var(--primary-tint);color:var(--primary-deep);font-family:var(--body);font-weight:700;font-size:11px;padding:7px 10px;border-radius:20px;cursor:pointer;white-space:nowrap}
+  .reset:hover{background:#e3d6fb}
+  .screen-wrap{flex:1;overflow-y:auto;overflow-x:hidden}
+  .screen-wrap::-webkit-scrollbar{width:0}
+  .screen{display:none;padding:6px 20px 26px;animation:fade .45s ease both}
+  .screen.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.screen,*{animation:none!important;transition:none!important}}
+  .backbar{display:flex;align-items:center;margin:0 0 8px}
+  .backbtn{border:none;background:var(--primary-tint);color:var(--primary-deep);width:34px;height:34px;border-radius:50%;font-size:18px;cursor:pointer;display:grid;place-items:center}
+  .backbtn:hover{background:#e3d6fb}
+  .eyebrow{font-weight:700;font-size:11.5px;letter-spacing:.4px;color:var(--primary)}
+  h1{font-family:var(--display);font-weight:800;font-size:26px;line-height:1.25;margin:8px 0 6px;letter-spacing:-.2px}
+  h2{font-family:var(--display);font-weight:700;font-size:19px;line-height:1.3}
+  .sub{color:var(--muted);font-size:13.5px;line-height:1.6;font-weight:500}
+  .label{font-weight:700;font-size:13px;color:var(--ink);margin:22px 0 9px}
+  .chips{display:flex;gap:9px}
+  .chip{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:11px 0;text-align:center;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer;transition:.18s}
+  .chip:hover{border-color:#d9cdf6}
+  .chip.sel{border-color:var(--primary);background:var(--primary-tint);color:var(--primary-deep)}
+  .asp-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:9px}
+  .asp{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:15px 14px;cursor:pointer;transition:.18s;position:relative}
+  .asp:hover{border-color:#d9cdf6;transform:translateY(-2px)}
+  .asp.sel{border-color:var(--primary);background:var(--primary-tint-2);box-shadow:0 10px 22px -16px var(--primary)}
+  .asp .emoji{font-size:24px}
+  .asp .role{font-family:var(--display);font-weight:700;font-size:15px;margin-top:8px;line-height:1.1}
+  .asp .deg{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:4px}
+  .asp .tick{display:none;position:absolute;top:11px;right:11px;width:19px;height:19px;border-radius:50%;background:var(--primary);color:#fff;place-items:center;font-size:11px}
+  .asp.sel .tick{display:grid}
+  .eng-wrap{display:none;margin-top:12px}
+  .eng-wrap.show{display:block;animation:fade .3s ease both}
+  .eng-hint{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:8px}
+  .eng-subs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+  .engsub{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 4px;text-align:center;font-weight:700;font-size:12px;color:var(--muted);cursor:pointer;transition:.15s}
+  .engsub:hover{border-color:#d9cdf6}
+  .engsub.sel{border-color:var(--primary);background:var(--primary-tint);color:var(--primary-deep)}
+  .cta{width:100%;border:none;border-radius:16px;padding:15px;font-family:var(--body);font-weight:700;font-size:15px;cursor:pointer;transition:.18s;margin-top:22px}
+  .cta-primary{background:var(--primary);color:#fff;box-shadow:0 14px 26px -14px var(--primary)}
+  .cta-primary:hover{background:var(--primary-deep)}
+  .cta-primary:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+  .circle-head{background:linear-gradient(135deg,var(--primary),#8350EC);border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden}
+  .circle-head:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
+  .circle-head .tag{font-size:12px;font-weight:700;opacity:.9;position:relative;z-index:2}
+  .circle-head .ttl{font-family:var(--display);font-weight:800;font-size:21px;margin-top:3px;position:relative;z-index:2}
+  .circle-head .count{font-size:12.5px;font-weight:600;opacity:.92;margin-top:7px;display:flex;align-items:center;gap:8px;position:relative;z-index:2}
+  .avs{display:flex}
+  .av{width:24px;height:24px;border-radius:50%;border:2px solid var(--primary);margin-left:-8px;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff}
+  .av:first-child{margin-left:0}
+  .section-h{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
+  .section-h h2{font-size:16px}
+  .section-h span{font-size:11.5px;color:var(--muted);font-weight:600}
+  .path{position:relative;padding-left:8px}
+  .step{position:relative;padding:0 0 20px 38px}
+  .step:before{content:"";position:absolute;left:13px;top:24px;bottom:-4px;width:2.5px;background:var(--line)}
+  .step:last-child:before{display:none}
+  .step .dot{position:absolute;left:3px;top:1px;width:24px;height:24px;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-weight:800;color:var(--muted);z-index:2}
+  .step.done .dot{background:var(--success);border-color:var(--success);color:#fff}
+  .step.done:before{background:var(--success)}
+  .step.now .dot{background:var(--accent);border-color:var(--accent);color:#fff;animation:pulse 1.8s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 5px var(--accent-soft)}50%{box-shadow:0 0 0 9px rgba(255,122,61,.12)}}
+  .step .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 13px}
+  .step.now .card{border-color:var(--accent);box-shadow:0 12px 24px -18px var(--accent)}
+  .step.locked .card{opacity:.6}
+  .step .k{font-size:10.5px;font-weight:700;color:var(--muted)}
+  .step.now .k{color:var(--accent)}.step.done .k{color:var(--success)}
+  .step .t{font-family:var(--display);font-weight:700;font-size:14.5px;margin-top:2px}
+  .step .d{font-size:12px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.45}
+  .step .go{margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:11px;padding:10px 14px;font-family:var(--body);font-weight:700;font-size:13px;cursor:pointer}
+  .step .go:hover{filter:brightness(.96)}
+  .dest{background:var(--primary-tint-2);border:1.5px dashed #cdbcf3;border-radius:16px;padding:14px;margin-top:4px;display:flex;gap:12px;align-items:flex-start}
+  .dest .ico{font-size:24px}
+  .dest .t{font-family:var(--display);font-weight:700;font-size:14px}
+  .dest .p{font-size:12px;color:var(--muted);font-weight:500;margin-top:3px;line-height:1.5}
+  .feed{display:flex;flex-direction:column;gap:9px}
+  .fitem{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+  .fitem .fav{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+  .fitem .ftxt{font-size:12.5px;font-weight:500;line-height:1.4}
+  .fitem .ftxt b{font-weight:700}
+  .fitem .fwhen{font-size:11px;color:var(--muted);font-weight:600;margin-left:auto;flex:none}
+  .live{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--success)}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--success);display:inline-block;animation:blink 1.4s infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .game-top{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .players{display:flex;gap:8px;margin:16px 0 4px}
+  .player{flex:1;text-align:center}
+  .player .pav{width:38px;height:38px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:14px;border:2.5px solid transparent}
+  .player.you .pav{border-color:var(--primary)}
+  .player .pn{font-size:11px;font-weight:700}
+  .player .pp{font-size:10.5px;color:var(--muted);font-weight:600}
+  .pbar{height:5px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}
+  .pbar i{display:block;height:100%;background:var(--primary);width:0;transition:width .5s ease}
+  .player.you .pbar i{background:var(--accent)}
+  .qcard{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:18px;margin-top:14px;box-shadow:0 16px 30px -26px rgba(54,24,120,.5)}
+  .qmeta{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted)}
+  .q{font-family:var(--display);font-weight:700;font-size:17.5px;line-height:1.35;margin:10px 0 16px}
+  .opts{display:flex;flex-direction:column;gap:9px}
+  .opt{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px 14px;font-size:14px;font-weight:600;cursor:pointer;text-align:left;transition:.15s}
+  .opt:hover{border-color:#d9cdf6}
+  .opt.correct{border-color:var(--success);background:var(--success-soft);color:#0b7a55}
+  .opt.wrong{border-color:#ff6b6b;background:#ffe9e9;color:#c0392b}
+  .opt:disabled{cursor:default}
+  .celebrate{text-align:center;padding-top:14px}
+  .burst{font-size:54px;animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+  @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+  .scorepill{display:inline-flex;align-items:center;gap:8px;background:var(--success-soft);color:#0b7a55;font-weight:800;font-size:14px;padding:9px 16px;border-radius:30px;margin-top:10px;font-family:var(--display)}
+  .proofline{background:var(--primary-tint-2);border-radius:14px;padding:13px;margin-top:16px;font-size:13px;font-weight:600;color:var(--primary-deep);line-height:1.6}
+  .reaction-row{display:flex;justify-content:center;gap:6px;margin-top:14px;flex-wrap:wrap}
+  .react{background:#fff;border:1.5px solid var(--line);border-radius:30px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+  .react:hover{border-color:var(--primary);transform:translateY(-2px)}
+  .react.on{background:var(--primary-tint);border-color:var(--primary);color:var(--primary-deep)}
+  .footnote{text-align:center;font-size:11px;color:var(--muted);font-weight:500;margin-top:18px;line-height:1.6}
+  .screen#s-shikho,.screen#s-home{padding-bottom:88px}
+  .hi{font-size:13px;font-weight:700;color:var(--muted);margin-top:4px}
+  .home-h{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.3;margin:4px 0 16px}
+  .home-sec{font-weight:800;font-size:12px;color:var(--muted);margin:24px 2px 11px}
+  .sc-entry{background:linear-gradient(135deg,var(--primary),#8350EC);border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 32px -20px var(--primary)}
+  .sc-entry:after{content:"";position:absolute;right:-26px;bottom:-34px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.1)}
+  .sc-entry .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);padding:5px 11px;border-radius:20px;font-size:11px;font-weight:700;position:relative;z-index:2}
+  .sc-entry .pill i{width:7px;height:7px;border-radius:50%;background:#7CFFB2;display:inline-block;animation:blink 1.4s infinite}
+  .sc-entry h3{font-family:var(--display);font-weight:800;font-size:18px;line-height:1.3;margin:11px 0 5px;position:relative;z-index:2}
+  .sc-entry p{font-size:12.5px;font-weight:500;opacity:.93;line-height:1.55;position:relative;z-index:2}
+  .sc-entry .ebtn{margin-top:14px;background:#fff;color:var(--primary-deep);border:none;border-radius:12px;padding:13px 16px;font-family:var(--body);font-weight:800;font-size:14px;cursor:pointer;width:100%;position:relative;z-index:2}
+  .sc-entry .ebtn:hover{background:#f3eeff}
+  .course-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}
+  .course-card .ci{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:20px;flex:none;background:var(--primary-tint)}
+  .course-card .ct{font-family:var(--display);font-weight:700;font-size:14px}
+  .course-card .cd{font-size:11.5px;color:var(--muted);font-weight:600;margin-top:2px}
+  .course-card.dim{opacity:.62}
+  .navbar{position:absolute;bottom:0;left:0;right:0;height:64px;background:#fff;border-top:1px solid var(--line);display:none;align-items:center;padding-bottom:6px;z-index:40}
+  .navbar.show{display:flex}
+  .navitem{flex:1;text-align:center;font-size:10px;font-weight:700;color:var(--muted);cursor:pointer}
+  .navitem .ic{font-size:19px;display:block;margin-bottom:2px;filter:grayscale(1);opacity:.5}
+  .navitem.active{color:var(--primary)}
+  .navitem.active .ic{filter:none;opacity:1}
+  .cta-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .sheet-overlay{position:absolute;inset:0;background:rgba(20,12,40,.55);display:none;align-items:flex-end;z-index:80}
+  .sheet-overlay.show{display:flex;animation:fade .25s ease both}
+  .sheet{background:#fff;width:100%;border-radius:24px 24px 0 0;padding:18px 18px 24px;animation:up .3s ease both}
+  @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet h4{font-family:var(--display);font-weight:800;font-size:16px;text-align:center;margin-bottom:14px}
+  .share-card{border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--primary),#8350EC);position:relative;overflow:hidden}
+  .share-card:after{content:"";position:absolute;right:-24px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.1)}
+  .share-card .sc-brand{font-family:var(--display);font-weight:800;font-size:13px;opacity:.92;position:relative;z-index:2}
+  .share-card .sc-role{font-family:var(--display);font-weight:800;font-size:21px;margin-top:10px;position:relative;z-index:2}
+  .share-card .sc-step{display:inline-block;background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:13px;font-weight:700;margin-top:8px;position:relative;z-index:2}
+  .share-card .sc-tag{font-size:12.5px;opacity:.93;margin-top:12px;line-height:1.5;position:relative;z-index:2}
+  .share-via{font-size:11px;font-weight:700;color:var(--muted);margin:16px 2px 10px}
+  .chan-row{display:flex;gap:10px}
+  .chan{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 4px;text-align:center;cursor:pointer;transition:.15s}
+  .chan:hover{border-color:#d9cdf6;transform:translateY(-2px)}
+  .chan .ce{font-size:22px;display:block}
+  .chan .cl{font-size:10px;font-weight:700;color:var(--muted);margin-top:4px;display:block}
+  .sheet-close{width:100%;border:none;background:var(--primary-tint);color:var(--primary-deep);border-radius:12px;padding:11px;font-family:var(--body);font-weight:700;font-size:13px;margin-top:14px;cursor:pointer}
+  .toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:30px;font-size:13px;font-weight:700;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="notch"></div>
+  <div class="statusbar"><span data-i18n="time">৯:৪১</span><span data-i18n="status_mid">স্টাডি সার্কেল</span><span data-i18n="batt">৯৬%</span></div>
+  <div class="topbar">
+    <div class="brand"><div class="mark">শি</div><div class="name">শিখো<small data-i18n="brand_sub">স্টাডি সার্কেল</small></div></div>
+    <div class="tools">
+      <div class="langtog" id="langtog"><button data-l="bn" class="on">বাং</button><button data-l="en">EN</button></div>
+      <button class="reset" id="resetBtn" data-i18n="reset">↺ রিসেট</button>
+    </div>
+  </div>
+
+  <div class="screen-wrap">
+    <section class="screen" id="s-shikho">
+      <p class="hi" data-i18n="greet">আসসালামু আলাইকুম 👋</p>
+      <h2 class="home-h" data-i18n="home_h">তুমি রেজিস্ট্রেশন করেছ — কিন্তু এখনো শুরু করোনি।</h2>
+      <div id="scEntry"></div>
+      <div class="home-sec" data-i18n="courses_for_you">তোমার জন্য কোর্স</div>
+      <div class="course-card dim"><div class="ci">🧪</div><div><div class="ct" data-i18n="c1t">এইচএসসি রসায়ন · ফুল কোর্স</div><div class="cd" data-i18n="c1d">৪২টি পাঠ · পেইড</div></div></div>
+      <div class="course-card dim"><div class="ci">📐</div><div><div class="ct" data-i18n="c2t">এইচএসসি উচ্চতর গণিত · ফুল কোর্স</div><div class="cd" data-i18n="c2d">৫৮টি পাঠ · পেইড</div></div></div>
+      <p class="footnote" data-i18n="home_foot">নিষ্ক্রিয় শিক্ষার্থী কোর্সের তালিকা পেরিয়ে যায়। তাই স্টাডি সার্কেল ইচ্ছাকৃতভাবে তার উপরে রাখা হয়েছে।</p>
+    </section>
+
+    <section class="screen" id="s-onboard">
+      <div class="backbar"><button class="backbtn" onclick="goHomeShikho()">←</button></div>
+      <span class="eyebrow" data-i18n="ob_eyebrow">তোমার সার্কেলে স্বাগতম</span>
+      <h1 data-i18n="ob_h1">তুমি বড় হয়ে<br>কী হতে চাও?</h1>
+      <p class="sub" data-i18n="ob_sub">তোমার স্বপ্ন বেছে নাও। একই স্বপ্ন দেখা অন্যদের সাথে তোমাকে যুক্ত করব — আর তোমার প্রথম ধাপ শুরু হবে আজই।</p>
+      <div class="label" data-i18n="ob_class">আমি পড়ি</div>
+      <div class="chips" id="classChips"></div>
+      <div class="label" data-i18n="ob_dream">আমার স্বপ্ন…</div>
+      <div class="asp-grid" id="aspGrid"></div>
+      <div class="eng-wrap" id="engWrap">
+        <div class="eng-hint" data-i18n="eng_hint">ইঞ্জিনিয়ারিং-এর কোন শাখা?</div>
+        <div class="eng-subs" id="engSubs"></div>
+      </div>
+      <button class="cta cta-primary" id="findCircle" data-i18n="find_btn" disabled>আমার সার্কেল খুঁজে দাও →</button>
+      <p class="footnote" data-i18n="ob_foot">কোনো নম্বর নেই, কোনো চাপ নেই। শুধু দেখো কারা তোমার সাথে এই পথে আছে।</p>
+    </section>
+
+    <section class="screen" id="s-home">
+      <div class="backbar"><button class="backbtn" onclick="goHomeShikho()">←</button></div>
+      <div class="circle-head">
+        <div class="tag" id="homeTag"></div>
+        <div class="ttl" id="homeTitle"></div>
+        <div class="count"><span class="avs" id="homeAvs"></span><span id="homeCount"></span></div>
+      </div>
+      <div class="section-h"><h2 data-i18n="ch_road">তোমার পথ</h2><span id="roadProg"></span></div>
+      <div class="path" id="pathEl"></div>
+      <div class="dest" id="destEl"></div>
+      <div class="section-h"><h2 data-i18n="ch_now">তোমার সার্কেল, এই মুহূর্তে</h2><span class="live" data-i18n="live"><i></i>লাইভ</span></div>
+      <div class="feed" id="feedEl"></div>
+      <p class="footnote" data-i18n="ch_foot">এটা তোমাকে ছাড়াই এগোচ্ছে। তোমার প্রথম ধাপ নাও। ↑</p>
+    </section>
+
+    <section class="screen" id="s-game">
+      <div class="game-top"><span class="eyebrow" id="gameSubj"></span><span class="live" id="gamePlaying"><i></i></span></div>
+      <h2 style="margin-top:8px" id="gameTopic"></h2>
+      <div class="players" id="playersEl"></div>
+      <div id="qhost"></div>
+    </section>
+
+    <section class="screen" id="s-done">
+      <div class="celebrate">
+        <div class="burst">🎉</div>
+        <h1 style="margin-top:10px" data-i18n="done_h1">তোমার প্রথম সেশন,<br>সম্পন্ন।</h1>
+        <div class="scorepill" id="finalScore"></div>
+        <p class="sub" style="margin-top:14px" id="doneSub"></p>
+        <div class="proofline" id="proofLine"></div>
+        <div class="reaction-row" id="reactRow">
+          <button class="react" data-r="🔥">🔥 ০</button>
+          <button class="react" data-r="👏">👏 ০</button>
+          <button class="react" data-r="💪">💪 ০</button>
+          <button class="react" data-r="⭐">⭐ ০</button>
+        </div>
+        <button class="cta cta-ghost" id="shareBtn" data-i18n="share_btn" style="margin-top:14px">অগ্রগতি শেয়ার করো</button>
+        <button class="cta cta-primary" id="backHome" data-i18n="back_done" style="margin-top:10px">আমার পথ দেখাও →</button>
+        <p class="footnote" data-i18n="done_foot">আগামীকাল ফিরে এসো — তোমার সার্কেল, অগ্রগতি আর পথের অবস্থান সব এখানেই থাকবে।</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="navbar" id="navbar">
+    <div class="navitem active" data-s="s-shikho"><span class="ic">🏠</span><span data-i18n="nav_home">হোম</span></div>
+    <div class="navitem"><span class="ic">📚</span><span data-i18n="nav_courses">কোর্স</span></div>
+    <div class="navitem" data-s="s-home"><span class="ic">🟣</span><span data-i18n="nav_circle">সার্কেল</span></div>
+    <div class="navitem"><span class="ic">👤</span><span data-i18n="nav_profile">প্রোফাইল</span></div>
+  </div>
+
+  <div class="sheet-overlay" id="shareSheet">
+    <div class="sheet">
+      <h4 data-i18n="share_head">তোমার অগ্রগতি শেয়ার করো</h4>
+      <div class="share-card" id="shareCard"></div>
+      <div class="share-via" data-i18n="share_via">যেখানে শেয়ার করবে</div>
+      <div class="chan-row">
+        <div class="chan" data-ch="wa"><span class="ce">🟢</span><span class="cl">WhatsApp</span></div>
+        <div class="chan" data-ch="msg"><span class="ce">💬</span><span class="cl">Messenger</span></div>
+        <div class="chan" data-ch="fb"><span class="ce">🔵</span><span class="cl">Facebook</span></div>
+        <div class="chan" data-ch="copy"><span class="ce">🔗</span><span class="cl" data-i18n="copy_label">কপি</span></div>
+      </div>
+      <button class="sheet-close" id="sheetClose" data-i18n="sheet_close">বন্ধ করো</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+let L='bn';
+const bnD='০১২৩৪৫৬৭৮৯';
+function bn(x){return String(x).replace(/[0-9]/g,d=>bnD[+d]);}
+function num(x){return L==='bn'?bn(x):String(x);}
+function tx(o){return o&&typeof o==='object'?o[L]:o;}
+
+const T={
+  time:{bn:'৯:৪১',en:'9:41'}, batt:{bn:'৯৬%',en:'96%'},
+  status_mid:{bn:'স্টাডি সার্কেল',en:'StudyCircle'}, brand_sub:{bn:'স্টাডি সার্কেল',en:'STUDYCIRCLE'},
+  reset:{bn:'↺ রিসেট',en:'↺ Reset'},
+  greet:{bn:'আসসালামু আলাইকুম 👋',en:'Assalamu alaikum 👋'},
+  home_h:{bn:'তুমি রেজিস্ট্রেশন করেছ — কিন্তু এখনো শুরু করোনি।',en:"You've registered — but you haven't started yet."},
+  courses_for_you:{bn:'তোমার জন্য কোর্স',en:'Courses for you'},
+  c1t:{bn:'এইচএসসি রসায়ন · ফুল কোর্স',en:'HSC Chemistry · Full Course'}, c1d:{bn:'৪২টি পাঠ · পেইড',en:'42 lessons · paid'},
+  c2t:{bn:'এইচএসসি উচ্চতর গণিত · ফুল কোর্স',en:'HSC Higher Math · Full Course'}, c2d:{bn:'৫৮টি পাঠ · পেইড',en:'58 lessons · paid'},
+  home_foot:{bn:'নিষ্ক্রিয় শিক্ষার্থী কোর্সের তালিকা পেরিয়ে যায়। তাই স্টাডি সার্কেল ইচ্ছাকৃতভাবে তার উপরে রাখা হয়েছে।',en:'A dormant student scrolls past the catalog. StudyCircle sits above it on purpose.'},
+  ob_eyebrow:{bn:'তোমার সার্কেলে স্বাগতম',en:'Welcome to your circle'},
+  ob_h1:{bn:'তুমি বড় হয়ে<br>কী হতে চাও?',en:'Who do you want<br>to become?'},
+  ob_sub:{bn:'তোমার স্বপ্ন বেছে নাও। একই স্বপ্ন দেখা অন্যদের সাথে তোমাকে যুক্ত করব — আর তোমার প্রথম ধাপ শুরু হবে আজই।',en:"Pick your dream. We'll drop you in with others chasing the same one — your first step starts today."},
+  ob_class:{bn:'আমি পড়ি',en:"I'm in"}, ob_dream:{bn:'আমার স্বপ্ন…',en:'My dream is to be a…'},
+  eng_hint:{bn:'ইঞ্জিনিয়ারিং-এর কোন শাখা?',en:'Which kind of engineer?'},
+  find_btn:{bn:'আমার সার্কেল খুঁজে দাও →',en:'Find my circle →'},
+  ob_foot:{bn:'কোনো নম্বর নেই, কোনো চাপ নেই। শুধু দেখো কারা তোমার সাথে এই পথে আছে।',en:"No marks, no pressure. Just see who's on the road with you."},
+  ch_road:{bn:'তোমার পথ',en:'Your road'}, ch_now:{bn:'তোমার সার্কেল, এই মুহূর্তে',en:'Your circle, right now'},
+  live:{bn:'<i></i>লাইভ',en:'<i></i>live'},
+  ch_foot:{bn:'এটা তোমাকে ছাড়াই এগোচ্ছে। তোমার প্রথম ধাপ নাও। ↑',en:"It's moving without you. Take your first step. ↑"},
+  done_h1:{bn:'তোমার প্রথম সেশন,<br>সম্পন্ন।',en:'Your first session,<br>done.'},
+  back_done:{bn:'আমার পথ দেখাও →',en:'See my road →'},
+  done_foot:{bn:'আগামীকাল ফিরে এসো — তোমার সার্কেল, অগ্রগতি আর পথের অবস্থান সব এখানেই থাকবে।',en:'Come back tomorrow — your circle, your progress, and your spot on the road will all be here.'},
+  nav_home:{bn:'হোম',en:'Home'}, nav_courses:{bn:'কোর্স',en:'Courses'}, nav_circle:{bn:'সার্কেল',en:'Circle'}, nav_profile:{bn:'প্রোফাইল',en:'Profile'},
+  share_btn:{bn:'অগ্রগতি শেয়ার করো',en:'Share my progress'}, share_head:{bn:'তোমার অগ্রগতি শেয়ার করো',en:'Share your progress'},
+  share_via:{bn:'যেখানে শেয়ার করবে',en:'Share via'}, copy_label:{bn:'কপি',en:'Copy'}, sheet_close:{bn:'বন্ধ করো',en:'Close'},
+  shared_toast:{bn:'শেয়ার করা হয়েছে! 🎉',en:'Shared! 🎉'}, copy_done:{bn:'লিংক কপি হয়েছে',en:'Link copied'},
+};
+
+const CLASS={
+  c9:{full:{bn:'৯ম শ্রেণি',en:'Class 9'},short:{bn:'৯ম',en:'C9'}},
+  c10:{full:{bn:'১০ম শ্রেণি',en:'Class 10'},short:{bn:'১০ম',en:'C10'}},
+  c11:{full:{bn:'১১শ শ্রেণি',en:'Class 11'},short:{bn:'১১শ',en:'C11'}},
+  c12:{full:{bn:'১২শ শ্রেণি',en:'Class 12'},short:{bn:'১২শ',en:'C12'}},
+};
+
+const ASPIRATIONS=[
+  {id:'doctor',emoji:'🩺',color:'#E8467C',
+   role:{bn:'ডাক্তার',en:'Doctor'},deg:{bn:'এমবিবিএস',en:'MBBS'},subject:{bn:'জীববিজ্ঞান',en:'Biology'},
+   dest:{ico:'🏥',t:{bn:'ঢাকা মেডিকেল কলেজ',en:'Dhaka Medical College'},name:{bn:'তাহমিদ',en:'Tahmid'},
+     p:{bn:'তাহমিদ এখন ঢাকা মেডিকেলের ২য় বর্ষের ছাত্র। প্রথম দিন সে ঠিক নিচের পাঠটি দিয়েই শুরু করেছিল।',en:'Tahmid is now a 2nd-year here. On his first day, he started with the very lesson glowing below.'}},
+   bank:[
+     {q:{bn:'কোন অঙ্গাণুকে কোষের "পাওয়ার হাউস" বলা হয়?',en:`Which organelle is called the cell's "powerhouse"?`},o:[{bn:'নিউক্লিয়াস',en:'Nucleus'},{bn:'মাইটোকন্ড্রিয়া',en:'Mitochondria'},{bn:'রাইবোজোম',en:'Ribosome'},{bn:'গলগি বডি',en:'Golgi body'}],a:1},
+     {q:{bn:'জীবনের গঠনগত ও কার্যগত একক কোনটি?',en:'What is the basic structural and functional unit of life?'},o:[{bn:'টিস্যু',en:'Tissue'},{bn:'অঙ্গ',en:'Organ'},{bn:'কোষ',en:'Cell'},{bn:'পরমাণু',en:'Atom'}],a:2},
+     {q:{bn:'সালোকসংশ্লেষণে আলো শোষণ করে কোন রঞ্জক পদার্থ?',en:'Which pigment absorbs light for photosynthesis?'},o:[{bn:'হিমোগ্লোবিন',en:'Haemoglobin'},{bn:'ক্লোরোফিল',en:'Chlorophyll'},{bn:'মেলানিন',en:'Melanin'},{bn:'কেরাটিন',en:'Keratin'}],a:1},
+   ]},
+  {id:'eng_ee',emoji:'⚡',color:'#2D7FF9',
+   role:{bn:'ইলেকট্রিক্যাল ইঞ্জিনিয়ার',en:'Electrical Engineer'},deg:{bn:'বুয়েট · EEE',en:'BUET · EEE'},subject:{bn:'পদার্থবিজ্ঞান',en:'Physics'},
+   dest:{ico:'🏛️',t:{bn:'বুয়েট · EEE',en:'BUET · EEE'},name:{bn:'সাদিয়া',en:'Sadia'},
+     p:{bn:'সাদিয়া গত বছর বুয়েটে চান্স পেয়েছে। তার পথ শুরু হয়েছিল পদার্থবিজ্ঞানের এই প্রথম ধাপ থেকেই।',en:'Sadia got into BUET last year. Her road started from this first Physics step.'}},
+   bank:[
+     {q:{bn:'বৈদ্যুতিক রোধের একক কোনটি?',en:'What is the unit of electrical resistance?'},o:[{bn:'ভোল্ট',en:'Volt'},{bn:'অ্যাম্পিয়ার',en:'Ampere'},{bn:'ওহম',en:'Ohm'},{bn:'ওয়াট',en:'Watt'}],a:2},
+     {q:{bn:'ওহমের সূত্র অনুযায়ী, ভোল্টেজ = কারেন্ট × ?',en:"By Ohm's law, Voltage = Current × ?"},o:[{bn:'রোধ',en:'Resistance'},{bn:'শক্তি',en:'Power'},{bn:'সময়',en:'Time'},{bn:'ভর',en:'Mass'}],a:0},
+     {q:{bn:'বিদ্যুৎ প্রবাহ পরিমাপের একক কোনটি?',en:'Which unit measures electric current?'},o:[{bn:'ভোল্ট',en:'Volt'},{bn:'অ্যাম্পিয়ার',en:'Ampere'},{bn:'ওহম',en:'Ohm'},{bn:'জুল',en:'Joule'}],a:1},
+   ]},
+  {id:'eng_me',emoji:'⚙️',color:'#F2A33C',
+   role:{bn:'মেকানিক্যাল ইঞ্জিনিয়ার',en:'Mechanical Engineer'},deg:{bn:'বুয়েট · ME',en:'BUET · ME'},subject:{bn:'পদার্থবিজ্ঞান',en:'Physics'},
+   dest:{ico:'🏛️',t:{bn:'বুয়েট · ME',en:'BUET · ME'},name:{bn:'রাকিব',en:'Rakib'},
+     p:{bn:'রাকিব এখন বুয়েটের মেকানিক্যালে পড়ছে। সে শুরু করেছিল ঠিক এই ধাপ থেকেই।',en:'Rakib now studies Mechanical at BUET. He started from exactly this step.'}},
+   bank:[
+     {q:{bn:'বলের এসআই একক কোনটি?',en:'What is the SI unit of force?'},o:[{bn:'জুল',en:'Joule'},{bn:'ওয়াট',en:'Watt'},{bn:'নিউটন',en:'Newton'},{bn:'প্যাসকেল',en:'Pascal'}],a:2},
+     {q:{bn:'"স্থির বস্তু বল প্রয়োগ ছাড়া স্থিরই থাকে" — এটি কার সূত্র?',en:'"A body at rest stays at rest unless a force acts." Whose law?'},o:[{bn:'নিউটনের ১ম',en:"Newton's 1st"},{bn:'ওহমের',en:"Ohm's"},{bn:'বয়েলের',en:"Boyle's"},{bn:'নিউটনের ৩য়',en:"Newton's 3rd"}],a:0},
+     {q:{bn:'নির্দিষ্ট দিকসহ বেগকে কী বলে?',en:'Speed in a specific direction is called…'},o:[{bn:'ত্বরণ',en:'Acceleration'},{bn:'বেগ',en:'Velocity'},{bn:'ভরবেগ',en:'Momentum'},{bn:'দূরত্ব',en:'Distance'}],a:1},
+   ]},
+  {id:'eng_cse',emoji:'💻',color:'#13B07C',
+   role:{bn:'সফটওয়্যার ইঞ্জিনিয়ার',en:'Software Engineer'},deg:{bn:'বুয়েট · CSE',en:'BUET · CSE'},subject:{bn:'তথ্য ও যোগাযোগ প্রযুক্তি',en:'ICT'},
+   dest:{ico:'💻',t:{bn:'বুয়েট · CSE',en:'BUET · CSE'},name:{bn:'নাফিস',en:'Nafis'},
+     p:{bn:'নাফিস এখন একটি টেক কোম্পানিতে সফটওয়্যার ইঞ্জিনিয়ার। তার যাত্রা শুরু এই ধাপ দিয়েই।',en:'Nafis is now a software engineer at a tech company. His journey began with this step.'}},
+   bank:[
+     {q:{bn:'কম্পিউটারে তথ্যের ক্ষুদ্রতম একক কোনটি?',en:'What is the smallest unit of data in a computer?'},o:[{bn:'বাইট',en:'Byte'},{bn:'বিট',en:'Bit'},{bn:'কিলোবাইট',en:'Kilobyte'},{bn:'নিবল',en:'Nibble'}],a:1},
+     {q:{bn:'১ বাইট = কত বিট?',en:'1 byte = how many bits?'},o:[{bn:'৪',en:'4'},{bn:'৮',en:'8'},{bn:'১৬',en:'16'},{bn:'৩২',en:'32'}],a:1},
+     {q:{bn:'HTML মূলত কী কাজে ব্যবহৃত হয়?',en:'HTML is mainly used to…'},o:[{bn:'ডেটা সংরক্ষণ',en:'Store data'},{bn:'ওয়েব পেজ তৈরি',en:'Build web pages'},{bn:'ছবি সম্পাদনা',en:'Edit images'},{bn:'গান বাজানো',en:'Play music'}],a:1},
+   ]},
+  {id:'entrepreneur',emoji:'🚀',color:'#8350EC',
+   role:{bn:'উদ্যোক্তা',en:'Entrepreneur'},deg:{bn:'নিজের স্টার্টআপ',en:'Your own startup'},subject:{bn:'হিসাববিজ্ঞান',en:'Accounting'},
+   dest:{ico:'🏢',t:{bn:'নিজের স্টার্টআপ',en:'Your own startup'},name:{bn:'আরিফ',en:'Arif'},
+     p:{bn:'আরিফ এখন নিজের কোম্পানি চালায়। তার ভিত্তি গড়া শুরু হয়েছিল এই পাঠ থেকেই।',en:'Arif now runs his own company. His foundation began with this lesson.'}},
+   bank:[
+     {q:{bn:'হিসাববিজ্ঞানের মূল সমীকরণ: সম্পদ = দায় + ?',en:'Accounting equation: Assets = Liabilities + ?'},o:[{bn:'আয়',en:'Income'},{bn:'মালিকানা স্বত্ব',en:"Owner's Equity"},{bn:'ব্যয়',en:'Expense'},{bn:'মুনাফা',en:'Profit'}],a:1},
+     {q:{bn:'সকল আর্থিক লেনদেনের স্থায়ী হিসাব রাখা হয় কোথায়?',en:'Where are all financial transactions permanently recorded?'},o:[{bn:'খতিয়ান',en:'Ledger'},{bn:'রসিদ',en:'Receipt'},{bn:'বাজেট',en:'Budget'},{bn:'চালান',en:'Invoice'}],a:0},
+     {q:{bn:'ব্যবসা অন্যের কাছে যা ঋণী, তাকে কী বলে?',en:'What a business owes to others is called…'},o:[{bn:'সম্পদ',en:'Asset'},{bn:'দায়',en:'Liability'},{bn:'মূলধন',en:'Capital'},{bn:'মুনাফা',en:'Profit'}],a:1},
+   ]},
+];
+const ENG_SHORT={eng_ee:{bn:'ইলেকট্রিক্যাল',en:'Electrical'},eng_me:{bn:'মেকানিক্যাল',en:'Mechanical'},eng_cse:{bn:'সফটওয়্যার',en:'Software'}};
+const MAIN=[{kind:'asp',id:'doctor'},{kind:'group',label:{bn:'ইঞ্জিনিয়ার',en:'Engineer'},emoji:'⚙️',deg:{bn:'বুয়েট',en:'BUET'}},{kind:'asp',id:'entrepreneur'}];
+const PEERS=[
+  {n:{bn:'রাফসান',en:'Rafsan'},c:'#E8467C'},{n:{bn:'নুসরাত',en:'Nusrat'},c:'#2D7FF9'},{n:{bn:'তাহমিদ',en:'Tahmid'},c:'#13B07C'},
+  {n:{bn:'সাদিয়া',en:'Sadia'},c:'#F2A33C'},{n:{bn:'আরিফ',en:'Arif'},c:'#8350EC'},{n:{bn:'মিম',en:'Mim'},c:'#E8467C'},{n:{bn:'জারিফ',en:'Zarif'},c:'#2D7FF9'}
+];
+function STEPS(a){const subj=tx(a.subject),deg=tx(a.deg);return[
+  {k:{bn:'ফ্রি · ধাপ ১',en:'Free · Step 1'},t:L==='bn'?subj+' — প্রথম পাঠ':subj+' — The First Lesson',d:{bn:'তোমার সার্কেলের সাথে খেলা একটি ছোট চ্যালেঞ্জ। শুরু করা ফ্রি।',en:'A quick challenge you play with your circle. Free to start.'}},
+  {k:{bn:'ফ্রি · ধাপ ২',en:'Free · Step 2'},t:L==='bn'?subj+' — ভিত্তি':subj+' — Foundations',d:{bn:'এইমাত্র যা শিখলে তার উপর গড়ো।',en:'Build on what you just learned.'}},
+  {k:{bn:'ধাপ ৩',en:'Step 3'},t:L==='bn'?subj+' — মূল ধারণা':subj+' — Core Concepts',d:{bn:'এখানেই সবাই এগিয়ে যেতে শুরু করে।',en:'Where everyone starts to pull ahead.'}},
+  {k:{bn:'লক্ষ্য',en:'Goal'},t:L==='bn'?deg+' এর পথে':'On the road to '+deg,d:{bn:'চলতে থাকো। তোমার সার্কেলও একই পথে যাচ্ছে।',en:'Keep walking. Your circle is going the same way.'}},
+];}
+
+const KEY_PROFILE='sc_profile_v3',KEY_PROG='sc_progress_v3',KEY_LANG='sc_lang_v3';
+let profile=null,progress=null,reactions={},cur='s-shikho',lastResult=null;
+/* portable storage: localStorage (any host / local file) with window.storage fallback (Claude artifact) */
+const store={
+  async get(k){
+    try{const v=localStorage.getItem(k);if(v!==null)return v;}catch(e){}
+    try{if(window.storage){const r=await window.storage.get(k);return r&&r.value!=null?r.value:null;}}catch(e){}
+    return null;
+  },
+  async set(k,v){try{localStorage.setItem(k,v);}catch(e){}try{if(window.storage)await window.storage.set(k,v);}catch(e){}},
+  async del(k){try{localStorage.removeItem(k);}catch(e){}try{if(window.storage)await window.storage.delete(k);}catch(e){}}
+};
+async function load(){
+  const l=await store.get(KEY_LANG);if(l)L=l;
+  const p=await store.get(KEY_PROFILE);if(p){try{profile=JSON.parse(p);}catch(e){}}
+  const g=await store.get(KEY_PROG);if(g){try{progress=JSON.parse(g);}catch(e){}}
+}
+async function save(){await store.set(KEY_PROFILE,JSON.stringify(profile));await store.set(KEY_PROG,JSON.stringify(progress));}
+async function wipe(){await store.del(KEY_PROFILE);await store.del(KEY_PROG);profile=null;progress=null;}
+function aspOf(){return ASPIRATIONS.find(a=>a.id===profile.asp);}
+
+function applyStatic(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(T[k])el.innerHTML=T[k][L];});
+  document.documentElement.lang=L;
+}
+function show(id){
+  cur=id;
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelector('.screen-wrap').scrollTop=0;
+  const nav=document.getElementById('navbar');const app=['s-shikho','s-home'];
+  nav.classList.toggle('show',app.includes(id));
+  nav.querySelectorAll('.navitem').forEach(n=>n.classList.toggle('active',n.dataset.s===id));
+}
+function goHomeShikho(){renderShikhoHome();show('s-shikho');}
+
+async function setLang(l){
+  L=l;await store.set(KEY_LANG,L);
+  document.querySelectorAll('#langtog button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  applyStatic();
+  rebuildOnboardKeepSel();
+  renderShikhoHome();
+  if(profile&&progress){ if(cur==='s-home')renderHome(); if(cur==='s-game'){renderPlayers();renderQ();} if(cur==='s-done')renderDone(); }
+}
+document.querySelectorAll('#langtog button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+
+let pick={cls:'c12',asp:null};
+function buildOnboard(){
+  const chips=document.getElementById('classChips');chips.innerHTML='';
+  Object.keys(CLASS).forEach(key=>{
+    const c=document.createElement('div');c.className='chip'+(pick.cls===key?' sel':'');c.dataset.key=key;c.textContent=tx(CLASS[key].short);
+    c.onclick=()=>{document.querySelectorAll('#classChips .chip').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');pick.cls=key;};
+    chips.appendChild(c);
+  });
+  const grid=document.getElementById('aspGrid');grid.innerHTML='';
+  MAIN.forEach(m=>{
+    const d=document.createElement('div');d.className='asp';
+    if(m.kind==='asp'){
+      const a=ASPIRATIONS.find(x=>x.id===m.id);d.dataset.id=m.id;
+      d.innerHTML=`<div class="emoji">${a.emoji}</div><div class="role">${tx(a.role)}</div><div class="deg">${tx(a.deg)}</div><div class="tick">✓</div>`;
+      d.onclick=()=>selectAsp(m.id,d);
+    }else{
+      d.dataset.group='engineer';
+      d.innerHTML=`<div class="emoji">${m.emoji}</div><div class="role">${tx(m.label)}</div><div class="deg">${tx(m.deg)}</div><div class="tick">✓</div>`;
+      d.onclick=()=>document.getElementById('engWrap').classList.toggle('show');
+    }
+    grid.appendChild(d);
+  });
+  const subs=document.getElementById('engSubs');subs.innerHTML='';
+  ['eng_ee','eng_me','eng_cse'].forEach(id=>{
+    const ch=document.createElement('div');ch.className='engsub';ch.dataset.id=id;ch.textContent=tx(ENG_SHORT[id]);
+    ch.onclick=()=>selectEngSub(id,ch);subs.appendChild(ch);
+  });
+}
+function clearSel(){document.querySelectorAll('.asp').forEach(x=>x.classList.remove('sel'));document.querySelectorAll('.engsub').forEach(x=>x.classList.remove('sel'));}
+function selectAsp(id,el){pick.asp=id;clearSel();el.classList.add('sel');document.getElementById('engWrap').classList.remove('show');enableFind();}
+function selectEngSub(id,ch){pick.asp=id;clearSel();document.querySelector('[data-group="engineer"]').classList.add('sel');ch.classList.add('sel');enableFind();}
+function enableFind(){document.getElementById('findCircle').disabled=!pick.asp;}
+function rebuildOnboardKeepSel(){
+  buildOnboard();
+  if(pick.asp){enableFind();
+    const direct=document.querySelector(`.asp[data-id="${pick.asp}"]`);
+    if(direct)direct.classList.add('sel');
+    else{const eng=document.querySelector('[data-group="engineer"]');if(eng)eng.classList.add('sel');
+      document.getElementById('engWrap').classList.add('show');
+      const sub=document.querySelector(`.engsub[data-id="${pick.asp}"]`);if(sub)sub.classList.add('sel');}
+  }
+}
+document.getElementById('findCircle').onclick=async()=>{profile={cls:pick.cls,asp:pick.asp};progress={done:0};await save();renderHome();show('s-home');};
+
+function avatarHTML(p){return `<span class="av" style="background:${p.c}">${tx(p.n)[0]}</span>`;}
+function renderHome(){
+  const a=aspOf();
+  document.getElementById('homeTag').textContent=L==='bn'?`ভবিষ্যতের ${tx(a.role)} · ${tx(CLASS[profile.cls].full)}`:`Future ${tx(a.role)}s · ${tx(CLASS[profile.cls].full)}`;
+  document.getElementById('homeTitle').textContent=L==='bn'?`${tx(a.subject)} সার্কেল`:`${tx(a.subject)} Circle`;
+  const base=600+Math.floor(Math.random()*1400);
+  document.getElementById('homeCount').textContent=L==='bn'?`${num(base.toLocaleString('en-US'))} জন এই পথে আছে`:`${num(base.toLocaleString('en-US'))} on this road`;
+  document.getElementById('homeAvs').innerHTML=PEERS.slice(0,4).map(avatarHTML).join('');
+  const steps=STEPS(a);const done=progress.done;
+  document.getElementById('roadProg').textContent=L==='bn'?`ধাপ ${num(Math.min(done+1,steps.length))} / ${num(steps.length)}`:`Step ${num(Math.min(done+1,steps.length))} / ${num(steps.length)}`;
+  const path=document.getElementById('pathEl');path.innerHTML='';
+  steps.forEach((s,i)=>{
+    let cls='locked',dot=num(i+1);
+    if(i<done){cls='done';dot='✓';}else if(i===done){cls='now';}
+    const goTxt=done===0?(L==='bn'?'প্রথম পাঠ খেলো':'Play your first lesson'):(L==='bn'?'চালিয়ে যাও':'Continue');
+    const el=document.createElement('div');el.className='step '+cls;
+    el.innerHTML=`<div class="dot">${dot}</div><div class="card"><div class="k">${tx(s.k)}</div><div class="t">${s.t}</div><div class="d">${tx(s.d)}</div>${i===done?`<button class="go" id="stepGo">▶ ${goTxt}</button>`:''}</div>`;
+    path.appendChild(el);
+  });
+  const go=document.getElementById('stepGo');if(go)go.onclick=startGame;
+  const dLead=L==='bn'?'এই পথ যেখানে পৌঁছায় · ':'Where this road leads · ';
+  document.getElementById('destEl').innerHTML=`<div class="ico">${a.dest.ico}</div><div><div class="t">${dLead}${tx(a.dest.t)}</div><div class="p">${tx(a.dest.p)}</div></div>`;
+  const subj=tx(a.subject);
+  const acts=L==='bn'?[
+    {p:PEERS[0],x:`<b>${subj} ধাপ ১</b> শেষ করেছে`,w:'২ মি'},
+    {p:PEERS[3],x:`এখন <b>ধাপ ১</b>-এ আছে`,w:'এখন'},
+    {p:PEERS[1],x:`সার্কেলে যোগ দিয়েছে`,w:'৮ মি'},
+    {p:PEERS[4],x:`আজকের চ্যালেঞ্জ খেলেছে`,w:'১৪ মি'},
+  ]:[
+    {p:PEERS[0],x:`finished <b>${subj} Step 1</b>`,w:'2m'},
+    {p:PEERS[3],x:`is on <b>Step 1</b> now`,w:'now'},
+    {p:PEERS[1],x:`joined the circle`,w:'8m'},
+    {p:PEERS[4],x:`played today's challenge`,w:'14m'},
+  ];
+  if(progress.done>0){const youN={bn:'তুমি',en:'You'};acts.unshift({p:{n:youN,c:'#FF7A3D'},x:L==='bn'?`<b>ধাপ ১</b> সম্পন্ন করেছ — পথে স্বাগতম`:`completed <b>Step 1</b> — welcome to the road`,w:L==='bn'?'এইমাত্র':'just now'});}
+  document.getElementById('feedEl').innerHTML=acts.map(it=>`<div class="fitem"><span class="fav" style="background:${it.p.c}">${tx(it.p.n)[0]}</span><span class="ftxt"><b>${tx(it.p.n)}</b> ${it.x}</span><span class="fwhen">${it.w}</span></div>`).join('');
+}
+
+let g={qi:0,score:0,peers:[]};
+function startGame(){
+  const a=aspOf();
+  document.getElementById('gameSubj').textContent=L==='bn'?`${tx(a.subject)} · লাইভ চ্যালেঞ্জ`:`${tx(a.subject)} · LIVE CHALLENGE`;
+  document.getElementById('gameTopic').textContent=L==='bn'?`${tx(a.subject)} · ধাপ ${num(progress.done+1)}`:`${tx(a.subject)} · Step ${num(progress.done+1)}`;
+  g={qi:0,score:0,peers:PEERS.slice(1,4).map(p=>({...p,prog:0}))};
+  renderPlayers();renderQ();show('s-game');
+}
+function renderPlayers(){
+  document.getElementById('gamePlaying').innerHTML=`<i></i>`+(L==='bn'?`${num(3)} জন খেলছে`:`${num(3)} playing`);
+  const el=document.getElementById('playersEl');
+  const youN={bn:'তুমি',en:'You'};
+  const you={n:youN,c:'#FF7A3D',prog:Math.round(g.qi/aspOf().bank.length*100),you:true};
+  el.innerHTML=[you,...g.peers].map(p=>`<div class="player ${p.you?'you':''}"><div class="pav" style="background:${p.c}">${p.you?'🧑':tx(p.n)[0]}</div><div class="pn">${tx(p.n)}</div><div class="pp">${p.you?(L==='bn'?'তুমি':'you'):(L==='bn'?'সার্কেল':'circle')}</div><div class="pbar"><i style="width:${p.prog||0}%"></i></div></div>`).join('');
+}
+function renderQ(){
+  const a=aspOf();const item=a.bank[g.qi];
+  const meta=L==='bn'?`প্রশ্ন ${num(g.qi+1)} / ${num(a.bank.length)}`:`Question ${num(g.qi+1)} / ${num(a.bank.length)}`;
+  document.getElementById('qhost').innerHTML=`<div class="qcard"><div class="qmeta"><span>${meta}</span><span>${tx(a.subject)}</span></div><div class="q">${tx(item.q)}</div><div class="opts" id="opts"></div></div>`;
+  const opts=document.getElementById('opts');
+  item.o.forEach((o,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=tx(o);b.onclick=()=>answer(i,b,item.a);opts.appendChild(b);});
+}
+function answer(i,btn,correct){
+  document.querySelectorAll('#opts .opt').forEach(o=>o.disabled=true);
+  if(i===correct){btn.classList.add('correct');g.score++;}else{btn.classList.add('wrong');document.querySelectorAll('#opts .opt')[correct].classList.add('correct');}
+  g.peers.forEach(p=>p.prog=Math.min(100,(p.prog||0)+Math.round(100/aspOf().bank.length*(0.7+Math.random()*0.6))));
+  renderPlayers();
+  setTimeout(()=>{g.qi++;if(g.qi<aspOf().bank.length){renderPlayers();renderQ();}else finishGame();},900);
+}
+function renderDone(){
+  if(!lastResult)return;const a=aspOf();
+  document.getElementById('finalScore').textContent=L==='bn'?`✓ ${num(lastResult.score)} / ${num(lastResult.total)} সঠিক`:`✓ ${num(lastResult.score)} / ${num(lastResult.total)} correct`;
+  document.getElementById('doneSub').textContent=L==='bn'?`তুমি এইমাত্র তোমার ${tx(a.subject)} সার্কেলের ${num(lastResult.peers)} জনের সাথে শিখলে। এভাবেই পথ চলা শুরু হয়।`:`You just learned alongside ${num(lastResult.peers)} others from your ${tx(a.subject)} circle. That's how the road begins.`;
+  document.getElementById('proofLine').innerHTML=L==='bn'?`তুমি এখন ঠিক সেখানে দাঁড়িয়ে যেখানে <b>${tx(a.dest.name)}</b> প্রথম দিন ছিল — <b>${tx(a.dest.t)}</b> এর পথে। ধাপ ২ আনলক হয়েছে।`:`You're now standing where <b>${tx(a.dest.name)}</b> stood on day one — on the road to <b>${tx(a.dest.t)}</b>. Step 2 is unlocked.`;
+  document.querySelectorAll('#reactRow .react').forEach(b=>{const r=b.dataset.r;b.textContent=`${r} ${num(reactions[r]||0)}`;});
+}
+async function finishGame(){
+  const a=aspOf();progress.done=Math.max(progress.done,1);await save();
+  lastResult={score:g.score,total:a.bank.length,peers:g.peers.length};
+  renderDone();show('s-done');
+}
+document.getElementById('reactRow').addEventListener('click',e=>{
+  const b=e.target.closest('.react');if(!b)return;const r=b.dataset.r;
+  reactions[r]=(reactions[r]||0)+(b.classList.contains('on')?-1:1);
+  b.classList.toggle('on');b.textContent=`${r} ${num(reactions[r])}`;
+});
+document.getElementById('backHome').onclick=()=>{renderHome();show('s-home');};
+function openShare(){
+  const a=aspOf();const step=progress.done;
+  const role=L==='bn'?`ভবিষ্যতের ${tx(a.role)}`:`Future ${tx(a.role)}`;
+  const stepTxt=L==='bn'?`ধাপ ${num(step)} সম্পন্ন ✓`:`Step ${num(step)} done ✓`;
+  const tag=L==='bn'?'শিখো স্টাডি সার্কেলে আমার পথ শুরু হলো।':'My road begins on Shikho StudyCircle.';
+  document.getElementById('shareCard').innerHTML=`<div class="sc-brand">শিখো · স্টাডি সার্কেল</div><div class="sc-role">${role}</div><span class="sc-step">${stepTxt}</span><div class="sc-tag">${tag}</div>`;
+  document.getElementById('shareSheet').classList.add('show');
+}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1700);}
+document.getElementById('shareBtn').onclick=openShare;
+document.getElementById('sheetClose').onclick=()=>document.getElementById('shareSheet').classList.remove('show');
+document.getElementById('shareSheet').addEventListener('click',e=>{if(e.target.id==='shareSheet')document.getElementById('shareSheet').classList.remove('show');});
+document.querySelectorAll('.chan').forEach(c=>c.onclick=()=>{document.getElementById('shareSheet').classList.remove('show');toast(c.dataset.ch==='copy'?T.copy_done[L]:T.shared_toast[L]);});
+document.getElementById('resetBtn').onclick=async()=>{await wipe();pick={cls:'c12',asp:null};buildOnboard();document.getElementById('findCircle').disabled=true;renderShikhoHome();show('s-shikho');};
+
+function renderShikhoHome(){
+  const host=document.getElementById('scEntry');
+  if(profile){
+    const a=aspOf();const steps=STEPS(a);const next=Math.min(progress.done+1,steps.length);
+    host.innerHTML=L==='bn'
+      ?`<div class="sc-entry"><span class="pill"><i></i>তোমার সার্কেল আজ ১৪ বার এগিয়েছে</span><h3>ভবিষ্যতের ${tx(a.role)} · ${tx(a.subject)}</h3><p>তুমি ${num(steps.length)}-এর মধ্যে ধাপ ${num(next)}-এ আছ। তোমার সার্কেল তোমাকে ছাড়াই পথ চলছে — ফিরে এসো।</p><button class="ebtn" id="entryBtn">পথ চলা চালিয়ে যাও →</button></div>`
+      :`<div class="sc-entry"><span class="pill"><i></i>your circle moved 14× today</span><h3>Future ${tx(a.role)}s · ${tx(a.subject)}</h3><p>You're on Step ${num(next)} of ${num(steps.length)}. Your circle is walking the road without you — jump back in.</p><button class="ebtn" id="entryBtn">Continue your road →</button></div>`;
+    document.getElementById('entryBtn').onclick=()=>{renderHome();show('s-home');};
+  }else{
+    host.innerHTML=L==='bn'
+      ?`<div class="sc-entry"><span class="pill"><i></i>আজ ১,২০০+ শিক্ষার্থী শুরু করেছে</span><h3>তোমার স্টাডি সার্কেল অপেক্ষা করছে</h3><p>তোমার মতো একই স্বপ্ন দেখা শিক্ষার্থীদের সাথে যোগ দাও। তোমার প্রথম পাঠ একটি ২ মিনিটের চ্যালেঞ্জ — একসাথে খেলো, ফ্রি।</p><button class="ebtn" id="entryBtn">আমার সার্কেল খুঁজে দাও →</button></div>`
+      :`<div class="sc-entry"><span class="pill"><i></i>1,200+ students started today</span><h3>Your StudyCircle is waiting</h3><p>Join students chasing the same dream as you. Your first lesson is a 2-minute challenge you play together — free.</p><button class="ebtn" id="entryBtn">Find my circle →</button></div>`;
+    document.getElementById('entryBtn').onclick=()=>{show('s-onboard');};
+  }
+}
+document.querySelectorAll('#navbar .navitem').forEach(n=>{
+  n.onclick=()=>{if(n.dataset.s==='s-shikho'){renderShikhoHome();show('s-shikho');}else if(n.dataset.s==='s-home'){if(profile){renderHome();show('s-home');}else{show('s-onboard');}}};
+});
+
+(async function(){
+  await load();
+  document.querySelectorAll('#langtog button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  applyStatic();
+  buildOnboard();
+  renderShikhoHome();
+  show('s-shikho');
+})();
+</script>
+</body>
+</html>
